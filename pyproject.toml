@@ -1,0 +1,54 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# pyproject.toml — Manifiesto central del proyecto
+# ═══════════════════════════════════════════════════════════════════════════
+# ¿Qué es esto?
+#   Es el archivo estándar (PEP 621) que describe TODO sobre tu proyecto:
+#   nombre, versión, dependencias y herramientas de desarrollo.
+#   Reemplaza al antiguo setup.py + requirements.txt.
+#
+# ¿Por qué "uv"?
+#   uv es un gestor de paquetes ultrarrápido escrito en Rust que reemplaza
+#   pip, pip-tools y virtualenv en un solo binario. Es ~10-100x más rápido.
+# ═══════════════════════════════════════════════════════════════════════════
+
+[project]
+name = "fastapi-reference-backend"
+version = "1.0.0"
+description = "Arquitectura de referencia FastAPI — Clean Architecture con JWT y SQLModel"
+readme = "README.md"
+requires-python = ">=3.12"
+
+# ─── Dependencias de Producción ───────────────────────────────────────────
+# Cada librería tiene un propósito claro:
+#   • fastapi          → Framework web async de alto rendimiento
+#   • uvicorn[standard] → Servidor ASGI (el que ejecuta FastAPI)
+#   • sqlmodel          → ORM que fusiona SQLAlchemy + Pydantic
+#   • python-jose[cryptography] → Generación y validación de tokens JWT
+#   • passlib[bcrypt]   → Hashing seguro de contraseñas con bcrypt
+#   • python-dotenv     → Carga variables de entorno desde .env
+#   • python-multipart  → Necesario para recibir formularios (OAuth2)
+#   • pydantic-settings  → Configuración tipada desde variables de entorno
+#   • aiosqlite         → Driver async para SQLite (dev local)
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "sqlmodel>=0.0.22",
+    "python-jose[cryptography]>=3.3.0",
+    "passlib[bcrypt]>=1.7.4",
+    "bcrypt>=4.0.0,<4.1.0",
+    "python-dotenv>=1.0.0",
+    "python-multipart>=0.0.9",
+    "pydantic-settings>=2.4.0",
+    "aiosqlite>=0.20.0",
+    "pydantic[email]>=2.13.3",
+]
+
+# ─── Dependencias de Desarrollo ───────────────────────────────────────────
+# Solo se instalan en local, NUNCA en producción.
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.27.0",
+    "ruff>=0.6.0",
+]

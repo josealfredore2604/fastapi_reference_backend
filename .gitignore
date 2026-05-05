@@ -1,0 +1,43 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# .gitignore — Archivos y carpetas que Git debe ignorar
+# ═══════════════════════════════════════════════════════════════════════════
+
+# ─── Python ───────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ─── Entorno Virtual (uv / venv / virtualenv) ────────────────────────────
+.venv/
+venv/
+ENV/
+
+# ─── Variables de Entorno (¡NUNCA subir claves reales!) ──────────────────
+.env
+
+# ─── Base de Datos Local ─────────────────────────────────────────────────
+*.db
+*.sqlite3
+
+# ─── IDE / Editor ────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ─── Testing / Coverage ──────────────────────────────────────────────────
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# ─── uv ──────────────────────────────────────────────────────────────────
+uv.lock
